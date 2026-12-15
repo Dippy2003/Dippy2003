@@ -1,11 +1,11 @@
-<a href="https://github.com/Dippy2003">
-  <img src="https://timeline-readme.vercel.app/api/timeline?user=dippy2003&amp;theme=mono" width="804" alt="dippy2003's contribution wave">
-</a>
-
 <picture>
-  <source media="(max-width: 700px)" srcset="hero.svg?v=5" />
-  <img src="hero-wide.svg?v=2" width="804" alt="Dipna, BSc (Hons) Data Science undergraduate at SLIIT" />
+  <source media="(max-width: 700px)" srcset="hero.svg?v=6" />
+  <img src="hero-wide.svg?v=3" width="804" alt="A SQL console runs SELECT key, value FROM me and returns: Dipna, Data Science at EDL (Pvt) Ltd, data platforms, analytics and LLMs, BSc (Hons) Data Science at SLIIT, @Dippy2003" />
 </picture>
+
+<a href="https://github.com/Dippy2003?tab=repositories">
+  <img src="describe.svg" width="804" alt="Last 365 days of GitHub contributions summarised like pandas describe(), with a weekly histogram and repo languages" />
+</a>
 
 <p>
   <a href="https://github.com/Dippy2003/does-gemma-think-in-english"><img width="400" src="cards/gemma.svg?v=4" alt="does-gemma-think-in-english" /></a>

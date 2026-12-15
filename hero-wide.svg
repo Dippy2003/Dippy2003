@@ -1,40 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1128" height="300" viewBox="0 0 1128 300" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">
-  <rect x="0.5" y="0.5" width="1127" height="299" fill="#05070A" stroke="#1b222c"/>
-
-  <!-- top bar -->
-  <rect x="0.5" y="0.5" width="1127" height="36" fill="#0b0f15" stroke="#1b222c"/>
-  <text x="16" y="23" fill="#e6edf3" font-size="13" font-weight="700">Dipna</text>
-  <rect x="68" y="14" width="8" height="8" fill="#F1F5F9">
-    <animate attributeName="opacity" values="1;0.2;1" dur="1.6s" repeatCount="indefinite"/>
-  </rect>
-  <text x="88" y="23" fill="#e6edf3" font-size="13" font-weight="700" letter-spacing="1">DATA SCIENCE @ EDL (PVT) LTD</text>
-  <text x="1112" y="23" fill="#6b7685" font-size="13" text-anchor="end">github.com/Dippy2003</text>
-
-  <!-- vertical / horizontal grid lines -->
-  <line x1="688" y1="37" x2="688" y2="299" stroke="#1b222c"/>
-  <line x1="908" y1="37" x2="908" y2="299" stroke="#1b222c"/>
-  <line x1="688" y1="168" x2="1127" y2="168" stroke="#1b222c"/>
-
-  <!-- name -->
-  <text x="30" y="110" fill="#f2f5f8" font-size="64" font-family="-apple-system,'Helvetica Neue',Arial,sans-serif" font-weight="300">Dipna</text>
-  <text x="32" y="150" fill="#c9d1d9" font-size="14">Data platforms and analytics<tspan fill="#F1F5F9">
-    <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.5;0.5;1" dur="1s" repeatCount="indefinite"/>_</tspan></text>
-
-  <text x="32" y="206" fill="#6b7685" font-size="11" letter-spacing="1">NOW</text>
-  <text x="132" y="206" fill="#e6edf3" font-size="14" font-weight="700">building data platforms at EDL</text>
-  <text x="32" y="242" fill="#6b7685" font-size="11" letter-spacing="1">HANDLE</text>
-  <text x="132" y="242" fill="#e6edf3" font-size="14" font-weight="700">@Dippy2003</text>
-
-  <!-- right grid -->
-  <text x="710" y="72" fill="#6b7685" font-size="11" letter-spacing="1">WORKING AT</text>
-  <text x="710" y="112" fill="#e6edf3" font-size="15" font-weight="700">EDL (Pvt) Ltd</text>
-
-  <text x="930" y="72" fill="#6b7685" font-size="11" letter-spacing="1">FOCUS</text>
-  <text x="930" y="112" fill="#e6edf3" font-size="15" font-weight="700">data platforms</text>
-
-  <text x="710" y="203" fill="#6b7685" font-size="11" letter-spacing="1">STUDYING</text>
-  <text x="710" y="243" fill="#e6edf3" font-size="15" font-weight="700">BSc (Hons) DS</text>
-
-  <text x="930" y="203" fill="#6b7685" font-size="11" letter-spacing="1">UNIVERSITY</text>
-  <text x="930" y="243" fill="#e6edf3" font-size="15" font-weight="700">SLIIT</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1128" height="324" viewBox="0 0 1128 324" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">
+<rect x="0.5" y="0.5" width="1127" height="323" fill="#05070A" stroke="#1b222c"/>
+<rect x="0.5" y="0.5" width="1127" height="36" fill="#0b0f15" stroke="#1b222c"/>
+<circle cx="18" cy="18.5" r="4" fill="#3a4656"/><circle cx="32" cy="18.5" r="4" fill="#3a4656"/><circle cx="46" cy="18.5" r="4" fill="#3a4656"/>
+<text x="62" y="23" fill="#e6edf3" font-size="13" font-weight="700">psql — dippy@github</text>
+<text x="1112" y="23" fill="#6b7685" font-size="13" text-anchor="end">github.com/Dippy2003</text>
+<clipPath id="w1"><rect x="24" y="56.5" width="0" height="21.0"><animate attributeName="width" begin="0.60s" dur="1.27s" calcMode="discrete" keyTimes="0.0000;0.0303;0.0606;0.0909;0.1212;0.1515;0.1818;0.2121;0.2424;0.2727;0.3030;0.3333;0.3636;0.3939;0.4242;0.4545;0.4848;0.5152;0.5455;0.5758;0.6061;0.6364;0.6667;0.6970;0.7273;0.7576;0.7879;0.8182;0.8485;0.8788;0.9091;0.9394;0.9697;1.0000" values="0.0;8.4;16.9;25.3;33.7;42.1;50.6;59.0;67.4;75.9;84.3;92.7;101.1;109.6;118.0;126.4;134.8;143.3;151.7;160.1;168.6;177.0;185.4;193.8;202.3;210.7;219.1;227.6;236.0;244.4;252.8;261.3;269.7;280.1" fill="freeze"/></rect></clipPath><text x="24" y="70.5" font-size="14" xml:space="preserve" clip-path="url(#w1)"><tspan fill="#6b7685">dippy=# </tspan><tspan fill="#F1F5F9">SELECT </tspan><tspan fill="#e6edf3">key, value </tspan><tspan fill="#F1F5F9">FROM </tspan><tspan fill="#e6edf3">me</tspan></text>
+<clipPath id="w2"><rect x="24" y="81.0" width="0" height="21.0"><animate attributeName="width" begin="2.02s" dur="1.04s" calcMode="discrete" keyTimes="0.0000;0.0370;0.0741;0.1111;0.1481;0.1852;0.2222;0.2593;0.2963;0.3333;0.3704;0.4074;0.4444;0.4815;0.5185;0.5556;0.5926;0.6296;0.6667;0.7037;0.7407;0.7778;0.8148;0.8519;0.8889;0.9259;0.9630;1.0000" values="0.0;8.4;16.9;25.3;33.7;42.1;50.6;59.0;67.4;75.9;84.3;92.7;101.1;109.6;118.0;126.4;134.8;143.3;151.7;160.1;168.6;177.0;185.4;193.8;202.3;210.7;219.1;229.6" fill="freeze"/></rect></clipPath><text x="24" y="95.0" font-size="14" xml:space="preserve" clip-path="url(#w2)"><tspan fill="#6b7685">        </tspan><tspan fill="#F1F5F9">ORDER BY </tspan><tspan fill="#e6edf3">relevance;</tspan></text>
+<g opacity="0"><text x="32.428" y="126.85" fill="#6b7685" font-size="14">key</text><text x="125.136" y="126.85" fill="#6b7685" font-size="14">value</text><line x1="24" y1="135.2" x2="411.7" y2="135.2" stroke="#3a4656"/><line x1="112.5" y1="112.8" x2="112.5" y2="254.9" stroke="#1b222c"/><animate attributeName="opacity" from="0" to="1" begin="3.41s" dur="0.25s" fill="freeze"/></g>
+<g opacity="0"><text x="32.428" y="151.35" fill="#6b7685" font-size="14">name</text><text x="125.136" y="151.35" fill="#e6edf3" font-size="14" font-weight="700">Dipna</text><animate attributeName="opacity" from="0" to="1" begin="3.59s" dur="0.25s" fill="freeze"/></g>
+<g opacity="0"><text x="32.428" y="175.85" fill="#6b7685" font-size="14">role</text><text x="125.136" y="175.85" fill="#e6edf3" font-size="14">Data Science @ EDL (Pvt) Ltd</text><animate attributeName="opacity" from="0" to="1" begin="3.77s" dur="0.25s" fill="freeze"/></g>
+<g opacity="0"><text x="32.428" y="200.35" fill="#6b7685" font-size="14">focus</text><text x="125.136" y="200.35" fill="#e6edf3" font-size="14">data platforms · analytics · LLMs</text><animate attributeName="opacity" from="0" to="1" begin="3.95s" dur="0.25s" fill="freeze"/></g>
+<g opacity="0"><text x="32.428" y="224.85" fill="#6b7685" font-size="14">studying</text><text x="125.136" y="224.85" fill="#e6edf3" font-size="14">BSc (Hons) Data Science, SLIIT</text><animate attributeName="opacity" from="0" to="1" begin="4.13s" dur="0.25s" fill="freeze"/></g>
+<g opacity="0"><text x="32.428" y="249.35" fill="#6b7685" font-size="14">handle</text><text x="125.136" y="249.35" fill="#e6edf3" font-size="14">@Dippy2003</text><animate attributeName="opacity" from="0" to="1" begin="4.31s" dur="0.25s" fill="freeze"/></g>
+<g opacity="0"><text x="24" y="277.85" fill="#6b7685" font-size="14">(5 rows · 0.003 ms)</text><animate attributeName="opacity" from="0" to="1" begin="4.61s" dur="0.25s" fill="freeze"/></g>
+<g opacity="0"><text x="24" y="302.35" fill="#6b7685" font-size="14">dippy=#</text><animate attributeName="opacity" from="0" to="1" begin="4.91s" dur="0.25s" fill="freeze"/></g>
+<rect x="91.42399999999999" y="290.35" width="8.4" height="14" fill="#F1F5F9" opacity="0"><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.5;0.5;1" dur="1s" begin="4.91s" repeatCount="indefinite"/></rect>
+<line x1="720" y1="37" x2="720" y2="323" stroke="#1b222c"/>
+<text x="750" y="120" fill="#f2f5f8" font-size="64" font-weight="300" font-family="-apple-system,'Helvetica Neue',Arial,sans-serif">Dipna</text>
+<text x="752" y="152" fill="#c9d1d9" font-size="14">turning raw data into answers</text>
+<text x="752" y="184" fill="#6b7685" font-size="11">EXPLAIN ANALYZE</text><rect x="752" y="196" width="74" height="26" fill="#0b0f15" stroke="#3a4656"><animate attributeName="stroke" values="#3a4656;#F1F5F9;#3a4656;#3a4656" keyTimes="0;0.01;0.25;1" calcMode="discrete" dur="4s" begin="4.91s" repeatCount="indefinite"/></rect><text x="789.0" y="213" fill="#e6edf3" font-size="12" text-anchor="middle">raw</text><rect x="844" y="196" width="74" height="26" fill="#0b0f15" stroke="#3a4656"><animate attributeName="stroke" values="#3a4656;#F1F5F9;#3a4656;#3a4656" keyTimes="0;0.26;0.50;1" calcMode="discrete" dur="4s" begin="4.91s" repeatCount="indefinite"/></rect><text x="881.0" y="213" fill="#e6edf3" font-size="12" text-anchor="middle">clean</text><line x1="826" y1="209.0" x2="844" y2="209.0" stroke="#3a4656"/><rect x="936" y="196" width="74" height="26" fill="#0b0f15" stroke="#3a4656"><animate attributeName="stroke" values="#3a4656;#F1F5F9;#3a4656;#3a4656" keyTimes="0;0.51;0.75;1" calcMode="discrete" dur="4s" begin="4.91s" repeatCount="indefinite"/></rect><text x="973.0" y="213" fill="#e6edf3" font-size="12" text-anchor="middle">model</text><line x1="918" y1="209.0" x2="936" y2="209.0" stroke="#3a4656"/><rect x="1028" y="196" width="74" height="26" fill="#0b0f15" stroke="#3a4656"><animate attributeName="stroke" values="#3a4656;#F1F5F9;#3a4656;#3a4656" keyTimes="0;0.76;1.00;1" calcMode="discrete" dur="4s" begin="4.91s" repeatCount="indefinite"/></rect><text x="1065.0" y="213" fill="#e6edf3" font-size="12" text-anchor="middle">insight</text><line x1="1010" y1="209.0" x2="1028" y2="209.0" stroke="#3a4656"/><text x="752" y="252" fill="#6b7685" font-size="11">cost=0.00..∞ · rows=everything worth knowing</text>
 </svg>
