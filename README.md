@@ -1,6 +1,6 @@
 <picture>
-  <source media="(max-width: 700px)" srcset="hero.svg?v=7" />
-  <img src="hero-wide.svg?v=4" width="804" alt="Dipna: data science at EDL (Pvt) Ltd, BSc (Hons) Data Science at SLIIT, beside an animated ASCII 3D surface plot" />
+  <source media="(max-width: 700px)" srcset="hero.svg?v=8" />
+  <img src="hero-wide.svg?v=5" width="804" alt="Dipna: data science at EDL (Pvt) Ltd, BSc (Hons) Data Science at SLIIT, beside an animated ASCII 3D surface plot" />
 </picture>
 
 <a href="https://github.com/Dippy2003?tab=repositories">
@@ -11,10 +11,10 @@
 </a>
 
 <p>
-  <a href="https://github.com/Dippy2003/does-gemma-think-in-english"><img width="400" src="cards/gemma.svg?v=4" alt="does-gemma-think-in-english" /></a>
-  <a href="https://github.com/Dippy2003/KaratPOS"><img width="400" src="cards/karatpos.svg?v=4" alt="KaratPOS" /></a>
-  <a href="https://github.com/Dippy2003/football-fatigue-analytics"><img width="400" src="cards/football.svg?v=4" alt="football-fatigue-analytics" /></a>
-  <a href="https://github.com/Dippy2003/pinecone-rag-studio"><img width="400" src="cards/rag.svg?v=4" alt="pinecone-rag-studio" /></a>
+  <a href="https://github.com/Dippy2003/does-gemma-think-in-english"><img width="400" src="cards/gemma.svg?v=5" alt="does-gemma-think-in-english" /></a>
+  <a href="https://github.com/Dippy2003/KaratPOS"><img width="400" src="cards/karatpos.svg?v=5" alt="KaratPOS" /></a>
+  <a href="https://github.com/Dippy2003/football-fatigue-analytics"><img width="400" src="cards/football.svg?v=5" alt="football-fatigue-analytics" /></a>
+  <a href="https://github.com/Dippy2003/pinecone-rag-studio"><img width="400" src="cards/rag.svg?v=5" alt="pinecone-rag-studio" /></a>
 </p>
 
 <p align="center">

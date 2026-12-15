@@ -117,7 +117,7 @@ def open_svg(w, h, defs=""):
 
 RAMP = " .,:-=+*#%@"
 PEAK = 1.75  # height above which characters turn mint
-LOOP, INTRO, STEP = 32, 18, 0.11  # frames in the loop, frames rising on load, seconds per frame
+LOOP, INTRO, STEP = 48, 20, 0.07  # frames in the loop, frames rising on load, seconds per frame
 
 
 def surface(x, y, t):
@@ -174,7 +174,7 @@ def render(t, amp, cols, rows, fitted):
     depth = [[1e9] * cols for _ in range(rows)]
     out = [[" "] * cols for _ in range(rows)]
     hgt = [[0.0] * cols for _ in range(rows)]
-    for sx, sy, dep, z, lum in project(t, amp, 200):
+    for sx, sy, dep, z, lum in project(t, amp, 180):
         u = int(ou + sx * scale)
         v = int(ov - sy * scale * aspect)
         if 0 <= u < cols and 0 <= v < rows and dep < depth[v][u]:
@@ -185,52 +185,73 @@ def render(t, amp, cols, rows, fitted):
 
 
 def ascii_frames(x, y, cols, rows, fs, begin):
-    """All frames as SVG groups: an intro where the plane rises, then a seamless loop."""
+    """All frames as SVG groups: an intro where the plane rises, then a seamless loop.
+
+    Neighbouring frames cross-fade instead of cutting, so the motion reads as smooth.
+    Rows are trimmed and placed at their first character to keep the file small.
+    """
     cw, lh = fs * CH, fs * 1.02
     width = cols * cw
     parts = []
     fitted = fit(cols, rows, CH / 1.02)
 
+    def layer(lines, fill):
+        g = []
+        for r, s in enumerate(lines):
+            body = s.strip()
+            if not body:
+                continue
+            lead = len(s) - len(s.lstrip())
+            g.append(
+                f'<text x="{x + lead*cw:.1f}" y="{y + (r+1)*lh:.1f}" textLength="{len(body)*cw:.1f}" '
+                f'xml:space="preserve">{escape(body)}</text>'
+            )
+        return f'<g fill="{fill}">{"".join(g)}</g>'
+
     def frame_rows(t, amp):
         chars, hgt = render(t, amp, cols, rows, fitted)
-        g = []
-        for r in range(rows):
-            hi = "".join(c if hgt[r][k] > PEAK else " " for k, c in enumerate(chars[r]))
-            lo = "".join(" " if hgt[r][k] > PEAK else c for k, c in enumerate(chars[r]))
-            yy = y + (r + 1) * lh
-            for s, fill in ((lo, "url(#sg)"), (hi, ACC)):
-                if s.strip():
-                    g.append(
-                        f'<text x="{x:.1f}" y="{yy:.1f}" fill="{fill}" textLength="{width:.1f}" '
-                        f'lengthAdjust="spacing" xml:space="preserve">{escape(s)}</text>'
-                    )
-        return "".join(g)
+        hi = ["".join(c if hgt[r][k] > PEAK else " " for k, c in enumerate(chars[r])) for r in range(rows)]
+        lo = ["".join(" " if hgt[r][k] > PEAK else c for k, c in enumerate(chars[r])) for r in range(rows)]
+        return layer(lo, "url(#sg)") + layer(hi, ACC)
 
+    def fade_once(at):
+        return (f'<animate attributeName="opacity" values="0;1;0" begin="{at - STEP:.3f}s" '
+                f'dur="{2*STEP:.3f}s"/>')
+
+    # the flat plane that is on screen before anything moves
+    parts.append(
+        f'<g>{frame_rows(-INTRO * 2 * math.pi / LOOP, 0.0)}'
+        f'<animate attributeName="opacity" to="0" begin="{begin:.3f}s" dur="{STEP:.3f}s" fill="freeze"/></g>'
+    )
     for k in range(INTRO):
         p = (k + 1) / INTRO
         amp = 1 - (1 - p) ** 3
-        t = (k - INTRO) * 2 * math.pi / LOOP
-        parts.append(
-            f'<g opacity="0">{frame_rows(t, amp)}'
-            f'<set attributeName="opacity" to="1" begin="{begin + k*STEP:.2f}s" dur="{STEP:.2f}s"/></g>'
-        )
-    loop_begin = begin + INTRO * STEP
+        t = (k + 1 - INTRO) * 2 * math.pi / LOOP
+        parts.append(f'<g opacity="0">{frame_rows(t, amp)}{fade_once(begin + (k+1)*STEP)}</g>')
+
+    loop_begin = begin + (INTRO + 1) * STEP
     dur = LOOP * STEP
-    for i in range(LOOP):
-        t = i * 2 * math.pi / LOOP
+    n = LOOP
+    for i in range(n):
+        t = i * 2 * math.pi / n
         if i == 0:
-            vals, kt = "1;0", f"0;{1/LOOP:.4f}"
+            kt, vals = [0, 1 / n, (n - 1) / n, 1], [1, 0, 0, 1]
         else:
-            vals, kt = "0;1;0", f"0;{i/LOOP:.4f};{(i+1)/LOOP:.4f}"
-        parts.append(
-            f'<g opacity="0">{frame_rows(t, 1.0)}'
-            f'<animate attributeName="opacity" values="{vals}" keyTimes="{kt}" calcMode="discrete" '
-            f'dur="{dur:.2f}s" begin="{loop_begin:.2f}s" repeatCount="indefinite"/></g>'
+            kt, vals = [0, (i - 1) / n, i / n, (i + 1) / n, 1], [0, 0, 1, 0, 0]
+            while len(kt) > 1 and kt[1] == kt[0]:
+                kt.pop(1); vals.pop(0)
+            while len(kt) > 1 and kt[-1] == kt[-2]:
+                kt.pop(-2); vals.pop(-2)
+        anim = (
+            f'<animate attributeName="opacity" values="{";".join(map(str, vals))}" '
+            f'keyTimes="{";".join(f"{v:.4f}" for v in kt)}" dur="{dur:.3f}s" begin="{loop_begin:.3f}s" '
+            f'repeatCount="indefinite"/>'
         )
-    # the flat plane that is on screen before anything moves
-    parts.insert(0, f'<g>{frame_rows(-INTRO * 2 * math.pi / LOOP, 0.0)}'
-                    f'<set attributeName="opacity" to="0" begin="{begin:.2f}s" fill="freeze"/></g>')
-    return f'<g font-size="{fs}">{"".join(parts)}</g>', width, (rows + 1) * lh
+        if i == 0:  # hand-over from the last intro frame
+            anim = (f'<animate attributeName="opacity" values="0;1" begin="{loop_begin - STEP:.3f}s" '
+                    f'dur="{STEP:.3f}s" fill="freeze"/>') + anim
+        parts.append(f'<g opacity="0">{frame_rows(t, 1.0)}{anim}</g>')
+    return f'<g font-size="{fs}" lengthAdjust="spacing">{"".join(parts)}</g>', width, (rows + 1) * lh
 
 
 def identity_block(x, y, name_size, t0):
@@ -301,7 +322,7 @@ def hud(w, h, t0, narrow=False):
         f'<animate attributeName="opacity" values="1;0.25;1" dur="1.6s" begin="{t0:.2f}s" repeatCount="indefinite"/></circle>'
     )
     if not narrow:
-        g.append(rise(text(42, h - 22, "rendering live · 32 frames", DIM, 12), t0 + 0.2))
+        g.append(rise(text(42, h - 22, f"rendering live · {LOOP} frames", DIM, 12), t0 + 0.2))
     return g
 
 
