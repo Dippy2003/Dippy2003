@@ -1,10 +1,13 @@
 <picture>
-  <source media="(max-width: 700px)" srcset="hero.svg?v=6" />
-  <img src="hero-wide.svg?v=3" width="804" alt="A SQL console runs SELECT key, value FROM me and returns: Dipna, Data Science at EDL (Pvt) Ltd, data platforms, analytics and LLMs, BSc (Hons) Data Science at SLIIT, @Dippy2003" />
+  <source media="(max-width: 700px)" srcset="hero.svg?v=7" />
+  <img src="hero-wide.svg?v=4" width="804" alt="Dipna: data science at EDL (Pvt) Ltd, BSc (Hons) Data Science at SLIIT, beside an animated ASCII 3D surface plot" />
 </picture>
 
 <a href="https://github.com/Dippy2003?tab=repositories">
-  <img src="describe.svg" width="804" alt="Last 365 days of GitHub contributions summarised like pandas describe(), with a weekly histogram and repo languages" />
+<picture>
+  <source media="(max-width: 700px)" srcset="stats.svg" />
+  <img src="stats-wide.svg" width="804" alt="Contributions in the last year, top languages across public repos, and current streak" />
+</picture>
 </a>
 
 <p>
