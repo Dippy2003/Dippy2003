@@ -1,6 +1,6 @@
 <picture>
-  <source media="(max-width: 700px)" srcset="hero.svg?v=8" />
-  <img src="hero-wide.svg?v=5" width="804" alt="Dipna: data science at EDL (Pvt) Ltd, BSc (Hons) Data Science at SLIIT, beside an animated ASCII 3D surface plot" />
+  <source media="(max-width: 700px)" srcset="hero.svg?v=9" />
+  <img src="hero-wide.svg?v=6" width="804" alt="Dipna: data science at EDL (Pvt) Ltd, BSc (Hons) Data Science at SLIIT, beside an animated ASCII 3D surface plot" />
 </picture>
 
 <a href="https://github.com/Dippy2003?tab=repositories">

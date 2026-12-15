@@ -1,7 +1,7 @@
 """Build the animated profile SVGs.
 
-  hero-wide.svg / hero.svg    ASCII 3D surface plot that rises out of a flat plane on load,
-                              then keeps rolling; name and role animate in beside it
+  hero-wide.svg / hero.svg    ASCII 3D surface plot that unfolds on load, then ripples
+                              smoothly; name and role animate in beside it
   stats-wide.svg / stats.svg  three cards: contributions (odometer + bars), languages
                               (ring that draws itself), streak (heatmap that fills in)
 
@@ -117,7 +117,7 @@ def open_svg(w, h, defs=""):
 
 RAMP = " .,:-=+*#%@"
 PEAK = 1.75  # height above which characters turn mint
-LOOP, INTRO, STEP = 48, 20, 0.07  # frames in the loop, frames rising on load, seconds per frame
+LOOP = 32  # frames sampled when fitting the surface into its box
 
 
 def surface(x, y, t):
@@ -184,74 +184,62 @@ def render(t, amp, cols, rows, fitted):
     return out, hgt
 
 
-def ascii_frames(x, y, cols, rows, fs, begin):
-    """All frames as SVG groups: an intro where the plane rises, then a seamless loop.
+def ascii_wave(x, y, cols, rows, fs, begin):
+    """The surface drawn once, then moved with smooth transforms only.
 
-    Neighbouring frames cross-fade instead of cutting, so the motion reads as smooth.
-    Rows are trimmed and placed at their first character to keep the file small.
+    On load each row unfolds from the middle line into place. After that every row
+    bobs on a sine wave with its own phase, so ripples run across the surface, while
+    the colours flow sideways through it. No frame swapping, so it stays smooth.
     """
     cw, lh = fs * CH, fs * 1.02
     width = cols * cw
-    parts = []
     fitted = fit(cols, rows, CH / 1.02)
+    chars, hgt = render(0.9, 1.0, cols, rows, fitted)
+    mid = y + rows * lh / 2
+    filled = [r for r in range(rows) if "".join(chars[r]).strip()]
+    first, last = filled[0], filled[-1]
 
-    def layer(lines, fill):
-        g = []
-        for r, s in enumerate(lines):
-            body = s.strip()
-            if not body:
-                continue
-            lead = len(s) - len(s.lstrip())
-            g.append(
-                f'<text x="{x + lead*cw:.1f}" y="{y + (r+1)*lh:.1f}" textLength="{len(body)*cw:.1f}" '
-                f'xml:space="preserve">{escape(body)}</text>'
-            )
-        return f'<g fill="{fill}">{"".join(g)}</g>'
+    def row_text(line, ry):
+        body = line.strip()
+        if not body:
+            return ""
+        lead = len(line) - len(line.lstrip())
+        return (f'<text x="{x + lead*cw:.1f}" y="{ry:.1f}" textLength="{len(body)*cw:.1f}" '
+                f'xml:space="preserve">{escape(body)}</text>')
 
-    def frame_rows(t, amp):
-        chars, hgt = render(t, amp, cols, rows, fitted)
-        hi = ["".join(c if hgt[r][k] > PEAK else " " for k, c in enumerate(chars[r])) for r in range(rows)]
-        lo = ["".join(" " if hgt[r][k] > PEAK else c for k, c in enumerate(chars[r])) for r in range(rows)]
-        return layer(lo, "url(#sg)") + layer(hi, ACC)
-
-    def fade_once(at):
-        return (f'<animate attributeName="opacity" values="0;1;0" begin="{at - STEP:.3f}s" '
-                f'dur="{2*STEP:.3f}s"/>')
-
-    # the flat plane that is on screen before anything moves
-    parts.append(
-        f'<g>{frame_rows(-INTRO * 2 * math.pi / LOOP, 0.0)}'
-        f'<animate attributeName="opacity" to="0" begin="{begin:.3f}s" dur="{STEP:.3f}s" fill="freeze"/></g>'
-    )
-    for k in range(INTRO):
-        p = (k + 1) / INTRO
-        amp = 1 - (1 - p) ** 3
-        t = (k + 1 - INTRO) * 2 * math.pi / LOOP
-        parts.append(f'<g opacity="0">{frame_rows(t, amp)}{fade_once(begin + (k+1)*STEP)}</g>')
-
-    loop_begin = begin + (INTRO + 1) * STEP
-    dur = LOOP * STEP
-    n = LOOP
-    for i in range(n):
-        t = i * 2 * math.pi / n
-        if i == 0:
-            kt, vals = [0, 1 / n, (n - 1) / n, 1], [1, 0, 0, 1]
-        else:
-            kt, vals = [0, (i - 1) / n, i / n, (i + 1) / n, 1], [0, 0, 1, 0, 0]
-            while len(kt) > 1 and kt[1] == kt[0]:
-                kt.pop(1); vals.pop(0)
-            while len(kt) > 1 and kt[-1] == kt[-2]:
-                kt.pop(-2); vals.pop(-2)
-        anim = (
-            f'<animate attributeName="opacity" values="{";".join(map(str, vals))}" '
-            f'keyTimes="{";".join(f"{v:.4f}" for v in kt)}" dur="{dur:.3f}s" begin="{loop_begin:.3f}s" '
-            f'repeatCount="indefinite"/>'
+    steps = 16
+    wave_dur = 4.8
+    out = []
+    for r in filled:
+        ry = y + (r + 1) * lh
+        lo = "".join(" " if hgt[r][k] > PEAK else c for k, c in enumerate(chars[r]))
+        hi = "".join(c if hgt[r][k] > PEAK else " " for k, c in enumerate(chars[r]))
+        depth = (r - first) / max(last - first, 1)  # 0 = far edge, 1 = near edge
+        opacity = 1 - depth * 0.45
+        phase = r * 0.42
+        amp = 2.2 + 1.6 * math.sin(r * 0.21)
+        vals = ";".join(f"0 {amp * math.sin(2*math.pi*k/steps + phase):.2f}" for k in range(steps + 1))
+        start = begin + abs(ry - mid) / (rows * lh) * 0.9
+        out.append(
+            # outer group: unfold from the middle line on load
+            f'<g opacity="0" transform="translate(0 {mid - ry:.1f})">'
+            f'<animate attributeName="opacity" to="{opacity:.2f}" begin="{start:.2f}s" dur="0.5s" fill="freeze"/>'
+            f'<animateTransform attributeName="transform" type="translate" to="0 0" begin="{start:.2f}s" '
+            f'dur="1.1s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.16 1 0.3 1"/>'
+            # inner group: the endless ripple
+            f'<g><animateTransform attributeName="transform" type="translate" values="{vals}" '
+            f'dur="{wave_dur}s" begin="{begin + 1.4:.2f}s" repeatCount="indefinite"/>'
+            f'<g fill="url(#flow)">{row_text(lo, ry)}</g><g fill="{ACC}">{row_text(hi, ry)}</g></g></g>'
         )
-        if i == 0:  # hand-over from the last intro frame
-            anim = (f'<animate attributeName="opacity" values="0;1" begin="{loop_begin - STEP:.3f}s" '
-                    f'dur="{STEP:.3f}s" fill="freeze"/>') + anim
-        parts.append(f'<g opacity="0">{frame_rows(t, 1.0)}{anim}</g>')
-    return f'<g font-size="{fs}" lengthAdjust="spacing">{"".join(parts)}</g>', width, (rows + 1) * lh
+    defs = (
+        f'<linearGradient id="flow" x1="{x:.0f}" y1="0" x2="{x + width:.0f}" y2="0" gradientUnits="userSpaceOnUse" spreadMethod="repeat">'
+        f'<stop offset="0" stop-color="{ACC3}"/><stop offset="0.3" stop-color="{ACC2}"/>'
+        f'<stop offset="0.5" stop-color="#7dd3c0"/><stop offset="0.7" stop-color="{ACC2}"/>'
+        f'<stop offset="1" stop-color="{ACC3}"/>'
+        f'<animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="{width:.0f} 0" '
+        f'dur="7s" begin="{begin:.2f}s" repeatCount="indefinite"/></linearGradient>'
+    )
+    return defs, f'<g font-size="{fs}">{"".join(out)}</g>'
 
 
 def identity_block(x, y, name_size, t0):
@@ -280,13 +268,8 @@ def identity_block(x, y, name_size, t0):
 
 def hero_wide():
     w, h = 1128, 440
-    defs = (
-        f'<linearGradient id="sg" x1="0" y1="0" x2="0" y2="{h}" gradientUnits="userSpaceOnUse">'
-        f'<stop offset="0" stop-color="{ACC2}"/><stop offset="0.55" stop-color="{ACC3}" stop-opacity="0.85"/>'
-        f'<stop offset="1" stop-color="{MID}"/></linearGradient>'
-    )
-    out = open_svg(w, h, defs)
-    art, aw, ah = ascii_frames(466, 46, 104, 37, 10, 0.4)
+    art_defs, art = ascii_wave(466, 46, 104, 37, 10, 0.3)
+    out = open_svg(w, h, art_defs)
     out.append(art)
     out.append(identity_block(44, 168, 92, 0.6))
     out += hud(w, h, 2.6)
@@ -296,13 +279,8 @@ def hero_wide():
 
 def hero_narrow():
     w, h = 720, 790
-    defs = (
-        f'<linearGradient id="sg" x1="0" y1="0" x2="0" y2="440" gradientUnits="userSpaceOnUse">'
-        f'<stop offset="0" stop-color="{ACC2}"/><stop offset="0.55" stop-color="{ACC3}" stop-opacity="0.85"/>'
-        f'<stop offset="1" stop-color="{MID}"/></linearGradient>'
-    )
-    out = open_svg(w, h, defs)
-    art, aw, ah = ascii_frames(30, 52, 98, 38, 11, 0.4)
+    art_defs, art = ascii_wave(30, 52, 98, 38, 11, 0.3)
+    out = open_svg(w, h, art_defs)
     out.append(art)
     out.append(identity_block(44, 580, 84, 0.6))
     out += hud(w, h, 2.6, narrow=True)
@@ -322,7 +300,7 @@ def hud(w, h, t0, narrow=False):
         f'<animate attributeName="opacity" values="1;0.25;1" dur="1.6s" begin="{t0:.2f}s" repeatCount="indefinite"/></circle>'
     )
     if not narrow:
-        g.append(rise(text(42, h - 22, f"rendering live · {LOOP} frames", DIM, 12), t0 + 0.2))
+        g.append(rise(text(42, h - 22, "live · z = f(x, y, t)", DIM, 12), t0 + 0.2))
     return g
 
 
